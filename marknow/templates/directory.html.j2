@@ -2,7 +2,9 @@
 
 {% block content %}
 <ul>
+{% if show_parent %}
 <li><a href="../">../</a></li>
+{% endif %}
 {% for dir in dirs %}
 <li><a href="{{ dir }}/">📂 {{ dir }}</a></li>
 {% endfor %}

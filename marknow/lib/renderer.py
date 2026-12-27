@@ -18,6 +18,11 @@ from pathlib import Path
 bp = Blueprint('renderer', __name__)
 
 
+def get_document_root() -> Path:
+    """Return the absolute path of the directory being served."""
+    return Path(app.config['DIRECTORY']).absolute()
+
+
 def get_directory_listing(dir: str) -> tuple[str, str]:
     """
     Given a directory, returns sorted lists of directories and files contained in that directory.
@@ -91,6 +96,7 @@ def serve_path(file_path: str) -> Response:
                 'directory.html.j2',
                 dirs=dirs,
                 files=files,
+                show_parent=path != get_document_root(),
                 refresh_seconds=get_refresh(),
                 style=get_style(),
             )
@@ -116,6 +122,7 @@ def render_path(path: str) -> Response:
             'markdown.j2',
             default_style=app.config['STYLE'],
             html=html,
+            show_parent=path.parent != get_document_root(),
             refresh_seconds=get_refresh(),
             style=get_style(),
         )
@@ -128,9 +135,8 @@ def serve_path_as_file(file_path: str) -> Response:
     """
 
     # Reject the request if the path being requested is above the project's path to prevent data leaking
-    highest_path = Path(f'{app.config["DIRECTORY"]}').absolute()
     try:
-        file_path.relative_to(highest_path)
+        file_path.relative_to(get_document_root())
     except ValueError:
         return render_template('400.html.j2'), 400
 
