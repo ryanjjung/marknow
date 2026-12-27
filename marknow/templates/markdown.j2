@@ -1,7 +1,9 @@
 {% extends 'layout.html.j2' %}
 
 {% block content %}
+{% if show_parent %}
 <a href=".">Up</a>
 <hr />
+{% endif %}
 {{ html }}
 {% endblock %}
