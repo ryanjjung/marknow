@@ -27,9 +27,9 @@ def get_directory_listing(dir: str) -> tuple[str, str]:
     files: list = []
     for path in dir.iterdir():
         if path.is_dir():
-            dirs.append(str(path).split('/')[-1])
+            dirs.append(path.name)
         else:
-            files.append(str(path).split('/')[-1])
+            files.append(path.name)
     return sorted(dirs), sorted(files)
 
 
